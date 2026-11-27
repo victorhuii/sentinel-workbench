@@ -15,6 +15,7 @@ jobs:
           sparse-checkout: |
             src
             schemas
+            scripts
             tests
             workbench
       - uses: actions/setup-python@v5
@@ -24,6 +25,6 @@ jobs:
         with:
           node-version: '24'
       - run: pip install -e '.[dev]'
-      - run: pytest workbench/tests/test_app.py tests/test_baseline.py tests/test_finding.py tests/test_report.py tests/test_sarif.py --no-cov -q
+      - run: python -m pytest workbench/tests/test_app.py tests/test_baseline.py tests/test_finding.py tests/test_report.py tests/test_sarif.py --no-cov -q
       - run: node --check workbench/web/app.js
       - run: node --test workbench/tests/frontend.test.cjs
