@@ -1,5 +1,13 @@
 # Sentinel Workbench
 
+<!-- project-navigation:start -->
+[Architecture](workbench/docs/ARCHITECTURE.md) · [Design choices](workbench/docs/DECISIONS.md) · [Portfolio](workbench/docs/PORTFOLIO.md)
+<!-- project-navigation:end -->
+
+![Sentinel Workbench — generated result figure](workbench/docs/assets/fixture-scan.png)
+
+*Generated result figure. Existing project evidence; this is not a browser screenshot.*
+
 A local review interface for [PortunusMCP Sentinel](https://github.com/BashaarJavaid/MCP-Sentinel), the public MCP security scanner by Malik Bashaar Javaid and contributors.
 
 This is an attributed extension of the MIT-licensed original, not the original hackathon submission. The scanner remains upstream code. The new contribution is the `workbench/` package: a small browser workspace for reports, baseline comparisons, evidence, and local review notes.
