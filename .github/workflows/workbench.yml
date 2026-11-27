@@ -1,0 +1,23 @@
+name: workbench
+on:
+  push:
+    paths: ['workbench/**', '.github/workflows/workbench.yml']
+  pull_request:
+    paths: ['workbench/**', '.github/workflows/workbench.yml']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -e '.[dev]'
+      - run: pytest workbench/tests/test_app.py tests/test_baseline.py tests/test_finding.py tests/test_report.py tests/test_sarif.py --no-cov -q
+      - run: node --check workbench/web/app.js
+      - run: node --test workbench/tests/frontend.test.cjs

@@ -27,3 +27,7 @@ demo/**/tmp/
 
 # Local recovered dependency environments and Git worktrees; source/evidence is archived.
 /artifacts/phase23/local-workspaces/
+
+# Private local workbench reports, notes, and supported Python runtime
+/runtime/
+/.python/
