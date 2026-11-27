@@ -1,7 +1,7 @@
 # Sentinel Workbench
 
 <!-- project-navigation:start -->
-[Architecture](workbench/docs/ARCHITECTURE.md) · [Design choices](workbench/docs/DECISIONS.md) · [Portfolio](workbench/docs/PORTFOLIO.md) · [Demo and deployment](workbench/docs/DEPLOYMENT.md)
+[Architecture](workbench/docs/ARCHITECTURE.md) · [Design choices](workbench/docs/DECISIONS.md) · [Portfolio](workbench/docs/PORTFOLIO.md) · [Demo and deployment](workbench/docs/DEPLOYMENT.md) · [Recorded demo](https://sentinel-workbench-3ey.pages.dev)
 <!-- project-navigation:end -->
 
 ![Sentinel Workbench — generated result figure](workbench/docs/assets/fixture-scan.png)

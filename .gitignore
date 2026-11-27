@@ -34,3 +34,6 @@ demo/**/tmp/
 
 # Generated public demo output
 /workbench/demo-site/
+
+# Local Cloudflare tooling state
+.wrangler/
