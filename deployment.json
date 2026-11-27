@@ -1,0 +1,32 @@
+{
+  "repo": "sentinel-workbench",
+  "title": "Sentinel Workbench",
+  "summary": "A local report, baseline and evidence-review workspace extending the MIT-licensed PortunusMCP Sentinel scanner.",
+  "image": "workbench/docs/assets/fixture-scan.png",
+  "image_kind": "Generated result figure",
+  "architecture": "workbench/docs/ARCHITECTURE.md",
+  "portfolio": "workbench/docs/PORTFOLIO.md",
+  "ownership": "Attributed fork extension",
+  "evidence": "Contribution is the local workbench; original scanner ownership remains upstream.",
+  "limitation": "MIT fork by Malik Bashaar Javaid and contributors; profile documents only the local extension.",
+  "output": "workbench/demo-site",
+  "deployment_doc": "workbench/docs/DEPLOYMENT.md",
+  "decisions_doc": "workbench/docs/DECISIONS.md",
+  "decisions": [
+    [
+      "Reuse the upstream scanner with explicit attribution",
+      "Keep original detection work and local review contribution distinguishable.",
+      "The fork does not claim the original scanner or hackathon award."
+    ],
+    [
+      "Offline rules-only demo and local review state",
+      "Provide an inspectable workflow without paid model calls or target execution.",
+      "Upstream GPT and Docker paths are separate and not validated by workbench checks."
+    ],
+    [
+      "Stable findings and private local notes",
+      "Support comparison and human review without changing scan evidence.",
+      "A completed scan is not proof that a server is safe."
+    ]
+  ]
+}

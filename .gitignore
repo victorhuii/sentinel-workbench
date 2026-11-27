@@ -31,3 +31,6 @@ demo/**/tmp/
 # Private local workbench reports, notes, and supported Python runtime
 /runtime/
 /.python/
+
+# Generated public demo output
+/workbench/demo-site/
