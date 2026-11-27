@@ -3,6 +3,7 @@ import json
 import http.client
 from http.server import ThreadingHTTPServer
 import threading
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
@@ -72,15 +73,28 @@ def test_scan_explicitly_selects_offline_tier(tmp_path, sample_finding):
     class Outcome:
         pass
     outcome = Outcome(); outcome.report = report
-    with patch('workbench.app.load_configuration') as config, patch('workbench.app.run_scan', return_value=outcome) as scan:
+    with patch('workbench.app.load_configuration') as config, patch('workbench.app.run_scan', autospec=True, return_value=outcome) as scan:
         app.start_scan(); app.worker.join(timeout=5)
     assert config.call_args.kwargs['cli_overrides']['rules_only'] is True
     assert scan.call_args.kwargs['api_key'] is None
+    assert scan.call_args.kwargs['allow_degraded'] is False
     assert app.report.summary.total == 1
+
+
+def test_real_rules_only_fixture(tmp_path):
+    target = Path(__file__).resolve().parents[2] / 'tests/fixtures/vulnerable_server'
+    app = Workbench(tmp_path, target=target)
+    app.start_scan(); app.worker.join(timeout=60)
+    assert not app.job['running']
+    assert app.job['error'] is None
+    assert app.report.analysis_complete
+    assert app.report.execution_successful
+    assert app.report.gpt_review is None
+    assert app.report.summary.total == 7
     with patch('workbench.app.load_configuration', side_effect=ValueError('fixture failure')):
         app.start_scan(); app.worker.join(timeout=5)
     assert app.job['error'] == 'fixture failure'
-    assert app.report.summary.total == 1
+    assert app.report.summary.total == 7
 
 
 def test_markdown_escapes_source_html(sample_finding):

@@ -6,3 +6,7 @@ Base: upstream revision 03ebb7ecf897148fe6da90b37efc85af8920eeee.
 - Workbench tests cover strict imports, immutable scanner verdicts, persistent local notes, complete-only baselines, failure retention, offline pipeline selection, Markdown escaping, SARIF export, and loopback/origin restrictions.
 - Browser visual QA and live audio/GUI interaction: unavailable because the browser access host is unavailable.
 - Live GPT review and Docker probes: not run. Upstream retained metrics and captures are historical evidence, not new test results.
+
+- Selected Python regression suite: **41 passed**, including eight workbench tests and a real scanner integration regression.
+- Frontend regression suite: **4 passed**; JavaScript syntax check passed.
+- Full upstream suite was not rerun. New tests cover the extension and affected contracts; original detection metrics remain attributed historical results.

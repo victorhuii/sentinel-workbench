@@ -2,6 +2,8 @@
 
 A local review workspace built on an existing open-source MCP security scanner.
 
+![Sentinel Workbench cover](assets/cover.png)
+
 **My contribution:** the browser report workbench, persistent review notes, baseline workflow, Markdown export, local HTTP boundaries, and associated regression tests. **Upstream contribution:** the scanner, detection rules, constrained model review, sandboxing, canonical schemas, SARIF writer, and baseline matcher. This project does not claim the original hackathon win.
 
 [Repository](https://github.com/victorhuii/sentinel-workbench) · [Original project](https://github.com/BashaarJavaid/MCP-Sentinel) · [Changes and recommendations](IMPROVEMENTS.md)
@@ -19,6 +21,10 @@ A local review workspace built on an existing open-source MCP security scanner.
 The original scanner already performs substantial analysis. The useful addition was a quieter review workflow: separate new findings from known ones, read the evidence next to remediation, and keep human notes separate from machine verdicts.
 
 A rules-only demo uses the real deliberately vulnerable upstream fixture. The captured report contains seven static candidates, all still needing review. This is an integration example, not a detection benchmark. The capture is saved in `workbench/examples/demo-report.json` with its warnings and coverage metadata.
+
+![Real offline fixture scan: 0 Critical, 2 High, 3 Medium, 2 Low, 0 Informational findings](assets/fixture-scan.png)
+
+These generated data graphics are not UI screenshots. PNG and SVG assets are in `workbench/docs/assets/`. Regenerate with `python3 workbench/make_assets.py` in an environment with Matplotlib installed.
 
 ## Demo
 

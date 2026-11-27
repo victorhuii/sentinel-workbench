@@ -86,7 +86,7 @@ class Workbench:
             configuration = load_configuration(self.target, cli_overrides={'rules_only': True, 'format': 'json'})
             context = ScanContext(scan_id=uuid4(), started_at=datetime.now(timezone.utc), target=ScanTarget(display_name=self.target.name))
             baseline = load_baseline(self.baseline_path) if self.baseline_path.exists() else None
-            outcome = run_scan(configuration, context, completed_at=datetime.now(timezone.utc), api_key=None, baseline=baseline)
+            outcome = run_scan(configuration, context, completed_at=datetime.now(timezone.utc), allow_degraded=False, api_key=None, baseline=baseline)
             self.accept(outcome.report)
         except Exception as exc:
             with self.lock:
